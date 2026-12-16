@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "dataset": "PolyAI/banking77",
+  "dataset_revision": "main",
+  "validation_per_class": 10,
+  "split_seed": 42,
+  "seeds": [13, 42, 2026],
+  "support_sizes": [1, 4, 8],
+  "max_seq_length": 2048,
+  "max_context_length": 16384,
+  "max_new_tokens": 64,
+  "warmup_requests": 20,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj", "k_proj", "v_proj", "o_proj",
+      "gate_proj", "up_proj", "down_proj"
+    ],
+    "bias": "none",
+    "task_type": "CAUSAL_LM"
+  },
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_accumulation_steps": 16,
+  "warmup_ratio": 0.05,
+  "support_epochs": 3,
+  "full_epochs": 3
+}
